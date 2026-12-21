@@ -55,7 +55,7 @@ func (c *ArchiverClient) Get(ctx context.Context, guildId uint64, ticketId int) 
 		if decompressErr != nil {
 			return v2.Transcript{}, fmt.Errorf("failed to decrypt directly and decompress failed: decrypt_err=%v, decompress_err=%v", decryptErr, decompressErr)
 		}
-		
+
 		body, err = encryption.Decrypt(c.key, decompressed)
 		if err != nil {
 			return v2.Transcript{}, fmt.Errorf("decompression succeeded but decryption failed: %w", err)
@@ -103,4 +103,3 @@ func (c *ArchiverClient) StoreTranscript(ctx context.Context, guildId uint64, ti
 
 	return c.retriever.StoreTicket(ctx, guildId, ticketId, data)
 }
-
